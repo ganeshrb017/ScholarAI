@@ -1,0 +1,156 @@
+/* BODY BACKGROUND (GRADIENT) */
+body {
+    font-family: 'Segoe UI';
+    margin: 0;
+
+    background: linear-gradient(
+        135deg,
+        #1e3a8a 0%,
+        #3b82f6 40%,
+        #6366f1 70%,
+        #8b5cf6 100%
+    );
+
+    color: white;
+}
+
+/* LIGHT OVERLAY EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.15), transparent);
+    z-index: -1;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar button {
+    margin-left: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: white;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+/* HOME CENTER */
+.home-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+/* TITLE */
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* FORM CENTER */
+.form-row {
+    display: flex;
+    justify-content: center;
+}
+
+/* GLASS FORM */
+.form-inline {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+/* INPUTS */
+.form-inline input,
+.form-inline select {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    width: 160px;
+}
+
+/* BUTTON */
+.form-inline button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #1d4ed8;
+    color: white;
+    cursor: pointer;
+}
+
+/* CARDS GRID */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    width: 260px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* HOVER */
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* LINK */
+.card a {
+    color: #2563eb;
+    font-weight: bold;
+}
+/* FULL CENTER FOR NOTIFICATIONS */
+#notifications {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    text-align: center;
+}
+
+/* FULL CENTER FOR ABOUT */
+#about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    text-align: center;
+}
+
+/* CENTER THE CARD EXACTLY */
+#notifications .card,
+#about .card {
+    margin: 20px auto;   /* 🔥 THIS FIXES LEFT SHIFT */
+    width: 320px;
+}

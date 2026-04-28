@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ScholarAI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script>
+function showSection(id) {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("scholarships").style.display = "none";
+    document.getElementById("notifications").style.display = "none";
+    document.getElementById("about").style.display = "none";
+
+    document.getElementById(id).style.display = "block";
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>🎓 ScholarAI</h2>
+    <div>
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('scholarships')">Scholarships</button>
+        <button onclick="showSection('notifications')">Notifications</button>
+        <button onclick="showSection('about')">About</button>
+    </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="home-container">
+
+<h1>Find Scholarships 🚀</h1>
+<p class="subtitle">Discover scholarships tailored for you ✨</p>
+
+<div class="form-row">
+<form method="POST" class="form-inline">
+
+<input type="number" name="income" placeholder="Enter Income" value="{{selected_income}}" required>
+
+<select name="category">
+<option value="Any">Category</option>
+{% for c in categories %}
+<option value="{{c}}" {% if c==selected_category %}selected{% endif %}>{{c}}</option>
+{% endfor %}
+</select>
+
+<select name="course">
+<option value="Any">Course</option>
+{% for c in courses %}
+<option value="{{c}}" {% if c==selected_course %}selected{% endif %}>{{c}}</option>
+{% endfor %}
+</select>
+
+<select name="state">
+<option value="Any">State</option>
+{% for s in states %}
+<option value="{{s}}" {% if s==selected_state %}selected{% endif %}>{{s}}</option>
+{% endfor %}
+</select>
+
+<button type="submit">Find Scholarships</button>
+
+</form>
+</div>
+
+<!-- RESULTS -->
+<div class="cards">
+{% for s in results %}
+<div class="card">
+<h3>{{s.name}}</h3>
+<p>{{s.description}}</p>
+<p>{{s.category}} | {{s.state}} | {{s.course}}</p>
+<a href="{{s.link}}" target="_blank">Apply</a>
+</div>
+{% endfor %}
+</div>
+
+</div>
+
+<!-- ALL SCHOLARSHIPS -->
+<div id="scholarships" style="display:none;">
+<h2>All Scholarships</h2>
+<div class="cards">
+{% for s in all_scholarships %}
+<div class="card">
+<h3>{{s.name}}</h3>
+<p>{{s.description}}</p>
+<p>{{s.category}} | {{s.state}} | {{s.course}}</p>
+<a href="{{s.link}}" target="_blank">Apply</a>
+</div>
+{% endfor %}
+</div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="notifications" style="display:none;">
+<h2>Notifications</h2>
+<div class="card">📢 AICTE Pragati – Last Date: 30 June 2026</div>
+<div class="card">📢 NSP Scholarship – Last Date: 15 July 2026</div>
+<div class="card">📢 SSP Karnataka – Last Date: 10 July 2026</div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" style="display:none;">
+<h2>About</h2>
+<div class="card">
+<p>
+<b>ScholarAI</b> developed by:<br><br>
+Ganesh<br>
+Harshavardan Reddy H M<br>
+Mohammed Faizan B<br><br>
+📅 Built on: 28/04/2026
+</p>
+</div>
+</div>
+
+</body>
+</html>
